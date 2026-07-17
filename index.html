@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft of ಎಳೆ | Launching Soon</title>
+    <style>
+        /* Importing elegant fonts from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* Deep textured blue background inspired by the logo */
+            background: radial-gradient(circle at center, #1b3060 0%, #0c1a3f 60%, #050a1f 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 3rem 2rem;
+            background: rgba(12, 26, 63, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-img {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            margin: 0.5rem 0;
+            /* Metallic Gold Gradient Text */
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        /* Divider line mimicking the elegant golden line in the logo */
+        .divider {
+            width: 60%;
+            height: 2px;
+            margin: 2rem auto;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .time-box span {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            /* Gold coloring for the numbers */
+            color: #fcf6ba;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .time-box p {
+            margin: 5px 0 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #b0c4de;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            font-size: 1rem;
+            color: #fcf6ba;
+            margin-top: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vertical-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, #d4af37, transparent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Using your exact provided image filename -->
+        <img class="logo-img" src="ChatGPT Image Jun 26, 2026, 09_42_27 AM.png" alt="Craft of ಎಳೆ Logo">
+        
+        <h1>Craft of ಎಳೆ</h1>
+        <p class="subtitle">Premium E-Commerce Store Launching Soon</p>
+
+        <div class="divider"></div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <p>Days</p>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <p>Hours</p>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <p>Minutes</p>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <p>Seconds</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Contact details pulled directly from your logo -->
+        <div class="contact-info">
+            <div class="contact-item">
+                📱 +91 9611491097
+            </div>
+            <div class="vertical-line"></div>
+            <div class="contact-item">
+                📍 Nagasandra, Bangalore
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set the launch date to 14 days from today
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 14);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Update the HTML
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+
+        // Run the timer every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initialize immediately
+    </script>
+
+</body>
+</html>
